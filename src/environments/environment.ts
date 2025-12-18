@@ -1,7 +1,7 @@
-export const environment = 
+export const environment =
 {
-  production: true,
-  apiBaseUrl: 'https://bkdprueba95.herokuapp.com/',
-  apiAuthUrl: 'https://bkdprueba95.herokuapp.com/auth/',
+  production: false,
+  apiBaseUrl: 'http://localhost:8080',
+  apiAuthUrl: 'http://localhost:8080/auth/'
 };
 
