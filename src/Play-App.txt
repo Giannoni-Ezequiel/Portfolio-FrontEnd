@@ -4,7 +4,9 @@ Para iniciar el proyecto
 ng serve
 Para compilar el proyecto
 
+ng build --configuration production
 Para actualizar el proyecto en la nube
+Automáticamente vía GitHub Actions (ver .github/workflows/firebase-hosting-merge.yml)
 
 
 Warnings de actualizacion
