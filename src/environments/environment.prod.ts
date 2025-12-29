@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://bkdprueba95.herokuapp.com/',
-  apiAuthUrl: 'https://bkdprueba95.herokuapp.com/auth/',
+  apiBaseUrl: 'https://back-render-ptw0.onrender.com',
+  apiAuthUrl: 'https://back-render-ptw0.onrender.comnpm/auth/',
 };
