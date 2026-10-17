@@ -6,10 +6,15 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./hys.component.css']
 })
 export class HysComponent implements OnInit {
+  isCollapsed: boolean = false;
 
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  toggleCollapse(): void {
+    this.isCollapsed = !this.isCollapsed;
   }
 
 }

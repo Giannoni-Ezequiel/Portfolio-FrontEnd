@@ -1,73 +1,80 @@
-<div class="row justify-content-start">
-    <h2>Proyectos realizados</h2>
-    
-        
-            <h3>App Mobile </h3>
-            <p>
-                Aplicación desarrollada con Flutter 
-                con el fin de uso de brindar y monitorear soporte técnico a Relojes SmartWatch.
-            </p>
-            <div class="text-center col-sm-4 col-md-4 col-lg-4">
+<div class="card shadow-sm p-4 mb-4 proyecto-card">
+    <div class="seccion-header d-flex justify-content-between align-items-center mb-3" (click)="toggleCollapse()" style="cursor: pointer;" title="Haz clic para plegar/desplegar">
+        <h2 class="seccion-titulo mb-0">Proyectos realizados</h2>
+        <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
+            <span>{{ isCollapsed ? '▼' : '▲' }}</span>
+        </button>
+    </div>
+
+    <div class="proyecto-item" *ngIf="!isCollapsed">
+        <h4 class="fw-bold mb-1">App Mobile</h4>
+        <p class="text-secondary mb-4">
+            Aplicación desarrollada con Flutter con el fin de brindar y monitorear soporte técnico a Relojes SmartWatch.
+        </p>
+        <div class="row justify-content-center g-4 text-center">
+            <div class="col-12 col-sm-4">
                 <circle-progress
                     [percent]="70"
                     [radius]="60"
-                    [imageSrc]="'../../../assets/Flutter.png'"
+                    [imageSrc]="'assets/Flutter.png'"
                     [showImage]="true"
                     [imageHeight]="70"
                     [imageWidth]="70"
-                    [showUnits] = "false"
-                    [title]="'JAVA'"
-                    [titleFontSize]="'2em'"
+                    [showUnits]="false"
+                    [title]="'Flutter'"
+                    [titleFontSize]="'1.2em'"
                     [showTitle]="false"
                     [outerStrokeWidth]="8"
                     [innerStrokeWidth]="4"
                     [outerStrokeColor]="'#78C000'"
                     [innerStrokeColor]="'#C7E596'"
                     [animation]="true"
-                    [animationDuration]="600"   
+                    [animationDuration]="600"
                 ></circle-progress>
-                 </div>
-                 <div class="text-center col-sm-4 col-md-4 col-lg-4">
-                    <circle-progress
-                        [percent]="70"
-                        [radius]="60"
-                        [imageSrc]="'../../../assets/AndroidStudio.jpg'"
-                        [showImage]="true"
-                        [imageHeight]="70"
-                        [imageWidth]="70"
-                        [showUnits] = "false"
-                        [title]="'JAVA'"
-                        [titleFontSize]="'2em'"
-                        [showTitle]="false"
-                        [outerStrokeWidth]="8"
-                        [innerStrokeWidth]="4"
-                        [outerStrokeColor]="'#78C000'"
-                        [innerStrokeColor]="'#C7E596'"
-                        [animation]="true"
-                        [animationDuration]="600"   
-                    ></circle-progress>
-                     </div>
-                     <div class="text-center col-sm-4 col-md-4 col-lg-4">
-                        <circle-progress
-                            [percent]="70"
-                            [radius]="60"
-                            [imageSrc]="'../../../assets/AdobeXD.png'"
-                            [showImage]="true"
-                            [imageHeight]="70"
-                            [imageWidth]="70"
-                            [showUnits] = "false"
-                            [title]="'JAVA'"
-                            [titleFontSize]="'2em'"
-                            [showTitle]="false"
-                            [outerStrokeWidth]="8"
-                            [innerStrokeWidth]="4"
-                            [outerStrokeColor]="'#78C000'"
-                            [innerStrokeColor]="'#C7E596'"
-                            [animation]="true"
-                            [animationDuration]="600"   
-                        ></circle-progress>
-                         </div>
-       
-
-    
+                <p class="mt-2 fw-semibold text-muted">Flutter</p>
+            </div>
+            <div class="col-12 col-sm-4">
+                <circle-progress
+                    [percent]="70"
+                    [radius]="60"
+                    [imageSrc]="'assets/AndroidStudio.jpg'"
+                    [showImage]="true"
+                    [imageHeight]="70"
+                    [imageWidth]="70"
+                    [showUnits]="false"
+                    [title]="'Android Studio'"
+                    [titleFontSize]="'1.2em'"
+                    [showTitle]="false"
+                    [outerStrokeWidth]="8"
+                    [innerStrokeWidth]="4"
+                    [outerStrokeColor]="'#78C000'"
+                    [innerStrokeColor]="'#C7E596'"
+                    [animation]="true"
+                    [animationDuration]="600"
+                ></circle-progress>
+                <p class="mt-2 fw-semibold text-muted">Android Studio</p>
+            </div>
+            <div class="col-12 col-sm-4">
+                <circle-progress
+                    [percent]="70"
+                    [radius]="60"
+                    [imageSrc]="'assets/AdobeXD.png'"
+                    [showImage]="true"
+                    [imageHeight]="70"
+                    [imageWidth]="70"
+                    [showUnits]="false"
+                    [title]="'Adobe XD'"
+                    [titleFontSize]="'1.2em'"
+                    [showTitle]="false"
+                    [outerStrokeWidth]="8"
+                    [innerStrokeWidth]="4"
+                    [outerStrokeColor]="'#78C000'"
+                    [innerStrokeColor]="'#C7E596'"
+                    [animation]="true"
+                    [animationDuration]="600"
+                ></circle-progress>
+                <p class="mt-2 fw-semibold text-muted">Adobe XD</p>
+            </div>
+        </div>
+    </div>
 </div>
