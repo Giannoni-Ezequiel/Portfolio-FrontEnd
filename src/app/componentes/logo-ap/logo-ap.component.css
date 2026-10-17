@@ -1,37 +1,33 @@
-#logoAP{
-    width: 150px;
+.brand-text {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-img{
-    width: 50px;
+.social-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.social-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.85;
 }
 
-.redes{
-    margin-right: 0.5em;
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
 }
 
-.btn{
-    border-width: medium;
-}
-
-/*--Celular--*/
-@media (max-width: 575px){
-    .container{
-        flex-direction: column;
+@media (max-width: 575px) {
+    .brand-text {
+        font-size: 1.05rem;
     }
-    .redes{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    
-    }
-    .redes img{
-        margin: 0.2em;
+    .social-icon {
+        width: 28px;
+        height: 28px;
     }
 }

@@ -1,17 +1,26 @@
-<div class="row">
-    <div class="container">
-        <div class="logo">
-            <img src="../../../assets/APLogo.png" id="logoAP">
+<nav class="navbar navbar-dark bg-dark py-2 px-3">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="logo-brand">
+            <span class="brand-text">Ezequiel Giannoni</span>
         </div>
-        <div class="redes">
-            <div>
-                <a href="https://www.linkedin.com/in/ezequielgiannoni/"><img src="../../../assets/linkedin.png" alt="linkedin"></a>
-                <a href="https://github.com/Giannoni-Ezequiel/"><img src="../../../assets/github.png" alt="github"></a>
-            <button type="button" class="btn btn-outline-light" (click)="login()">INGRESAR</button>
-            </div>
+        <div class="redes d-flex align-items-center gap-3">
+            <a href="https://www.linkedin.com/in/ezequielgiannoni/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+            </a>
+            <a href="https://github.com/Giannoni-Ezequiel/" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <img src="assets/github.png" alt="GitHub" class="social-icon">
+            </a>
+            
+            <ng-container *ngIf="!isLogged">
+                <button type="button" class="btn btn-outline-light btn-sm px-3 ms-1" (click)="login()">INGRESAR</button>
+            </ng-container>
+            <ng-container *ngIf="isLogged">
+                <span class="badge bg-success small me-1" *ngIf="isAdmin">Admin 🛠️</span>
+                <button type="button" class="btn btn-outline-danger btn-sm px-3 ms-1" (click)="logout()">SALIR</button>
+            </ng-container>
         </div>
     </div>
-</div>
+</nav>
 
 
 

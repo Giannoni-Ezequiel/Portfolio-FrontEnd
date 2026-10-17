@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { PortfolioService } from 'src/app/servicios/portfolio.service';
+import { TokenService } from 'src/app/servicios/token.service';
 
 @Component({
   selector: 'app-logo-ap',
@@ -8,15 +8,26 @@ import { PortfolioService } from 'src/app/servicios/portfolio.service';
   styleUrls: ['./logo-ap.component.css']
 })
 export class LogoAPComponent implements OnInit {
+  isLogged: boolean = false;
+  isAdmin: boolean = false;
 
-  constructor(private datosPortfolio:PortfolioService, private router: Router) { }
+  constructor(private router: Router, private tokenService: TokenService) { }
 
   ngOnInit(): void {
-    this.datosPortfolio.obtenerDatos();
+    if (this.tokenService.getToken()) {
+      this.isLogged = true;
+      const roles = this.tokenService.getAuthorities();
+      this.isAdmin = roles.includes('ROLE_ADMIN');
+    }
   }
 
   login(){
-    this.router.navigate(['/login'])
+    this.router.navigate(['/login']);
+  }
+
+  logout(){
+    this.tokenService.logOut();
+    window.location.reload();
   }
 
 }
