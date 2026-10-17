@@ -32,7 +32,7 @@ export class TokenService {
     return sessionStorage.getItem(USERNAME_KEY);
   }
 
-  public setAuthorities(authorities: string[]): void {
+  public setAuthorities(authorities: any[]): void {
     window.sessionStorage.removeItem(AUTHORITIES_KEY);
     window.sessionStorage.setItem(AUTHORITIES_KEY, JSON.stringify(authorities));
   }
@@ -40,10 +40,20 @@ export class TokenService {
   public getAuthorities(): string[] {
     this.roles = [];
     if (sessionStorage.getItem(AUTHORITIES_KEY)) {
-      JSON.parse(sessionStorage.getItem(AUTHORITIES_KEY)!).
-      forEach((authority: { authority: string; }) => {
-        this.roles.push(authority.authority);
-      });
+      try {
+        const parsed = JSON.parse(sessionStorage.getItem(AUTHORITIES_KEY)!);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((authority: any) => {
+            if (typeof authority === 'string') {
+              this.roles.push(authority);
+            } else if (authority && authority.authority) {
+              this.roles.push(authority.authority);
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Error parsing authorities', e);
+      }
     }
     return this.roles;
   }
