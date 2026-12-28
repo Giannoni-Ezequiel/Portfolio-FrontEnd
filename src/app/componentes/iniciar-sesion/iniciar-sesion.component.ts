@@ -59,9 +59,7 @@ export class IniciarSesionComponent implements OnInit
       {
         this.isLogged = false;
         this.isLoginFail = true;
-        console.log(err);
-        this.errorMessage = err.error.message;
-        console.log(err.error.message);
+        this.errorMessage = err?.error?.message || 'Error de login';
       }
     })
   }
