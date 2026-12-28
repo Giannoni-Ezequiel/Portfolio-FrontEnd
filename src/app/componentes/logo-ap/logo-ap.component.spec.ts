@@ -4,7 +4,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { LogoAPComponent } from './logo-ap.component';
 import { TokenService } from 'src/app/servicios/token.service';
 
-describe('LogoAPComponent (Template: Barra Superior Publica vs Sesion Admin)', () => {
+describe('LogoAPComponent (Template: Barra Superior Publica vs Sesion Activa)', () => {
   let component: LogoAPComponent;
   let fixture: ComponentFixture<LogoAPComponent>;
   let tokenService: TokenService;
@@ -37,13 +37,12 @@ describe('LogoAPComponent (Template: Barra Superior Publica vs Sesion Admin)', (
 
     expect(buttons).toContain('INGRESAR');
     expect(buttons).not.toContain('SALIR');
-    expect(el.querySelector('.badge')).toBeNull();
 
     component.login();
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
   });
 
-  it('debe mostrar badge Admin y boton SALIR al iniciar sesion con ROLE_ADMIN', () => {
+  it('debe mostrar unicamente el boton SALIR (sin badge Admin sin uso) al iniciar sesion', () => {
     tokenService.setToken('jwt-admin');
     tokenService.setAuthorities(['ROLE_ADMIN']);
     fixture.detectChanges();
@@ -52,9 +51,8 @@ describe('LogoAPComponent (Template: Barra Superior Publica vs Sesion Admin)', (
     const buttons = Array.from(el.querySelectorAll('button')).map(b => b.textContent?.trim());
 
     expect(component.isLogged).toBeTrue();
-    expect(component.isAdmin).toBeTrue();
-    expect(el.querySelector('.badge')?.textContent).toContain('Admin');
-    expect(buttons).toContain('SALIR');
+    expect(el.querySelector('.badge')).toBeNull();
+    expect(buttons).toEqual(['SALIR']);
   });
 
   it('debe limpiar la sesion y volver a vista publica al ejecutar logout()', () => {
@@ -67,7 +65,6 @@ describe('LogoAPComponent (Template: Barra Superior Publica vs Sesion Admin)', (
 
     expect(tokenService.isLogged()).toBeFalse();
     expect(component.isLogged).toBeFalse();
-    expect(component.isAdmin).toBeFalse();
     expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 });
