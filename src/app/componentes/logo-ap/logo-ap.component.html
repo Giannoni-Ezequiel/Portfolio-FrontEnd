@@ -15,7 +15,6 @@
                 <button type="button" class="btn btn-outline-light btn-sm px-3 ms-1" (click)="login()">INGRESAR</button>
             </ng-container>
             <ng-container *ngIf="isLogged">
-                <span class="badge bg-success small me-1" *ngIf="isAdmin">Admin 🛠️</span>
                 <button type="button" class="btn btn-outline-danger btn-sm px-3 ms-1" (click)="logout()">SALIR</button>
             </ng-container>
         </div>
