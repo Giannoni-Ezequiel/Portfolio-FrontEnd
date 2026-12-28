@@ -7,3 +7,17 @@ body {
     margin: 0;
     padding: 0;
 }
+
+.portfolio-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.portfolio-modal {
+    z-index: 1055;
+}

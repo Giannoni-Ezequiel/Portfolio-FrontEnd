@@ -1,40 +1,103 @@
 <div class="card shadow-sm p-4 mb-4 educacion-card">
     <div class="seccion-header d-flex justify-content-between align-items-center mb-3" (click)="toggleCollapse()" style="cursor: pointer;" title="Haz clic para plegar/desplegar">
         <h2 class="seccion-titulo mb-0">Educación</h2>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
-            <span>{{ isCollapsed ? '▼' : '▲' }}</span>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            <button *ngIf="isAdmin" type="button" class="btn btn-primary btn-sm px-3 btn-agregar" (click)="abrirModalAgregar($event)">
+                + Agregar
+            </button>
+            <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
+                <span>{{ isCollapsed ? '▼' : '▲' }}</span>
+            </button>
+        </div>
     </div>
 
     <div class="timeline" *ngIf="!isCollapsed">
-        <div class="timeline-item mb-4 pb-3 border-bottom">
-            <div class="d-flex justify-content-between align-items-center flex-wrap mb-1">
-                <h4 class="mb-0 fw-bold">Ingeniería en Sistemas de Información</h4>
-                <span class="badge bg-primary">2021 - 2025</span>
-            </div>
-            <p class="text-secondary mt-2 mb-0">
-                Universidad Tecnológica Nacional (UTN)
-            </p>
-        </div>
+        <p *ngIf="educaciones.length === 0" class="text-muted mb-0">No hay estudios registrados.</p>
 
-        <div class="timeline-item mb-4 pb-3 border-bottom">
-            <div class="d-flex justify-content-between align-items-center flex-wrap mb-1">
-                <h4 class="mb-0 fw-bold">Desarrollador Web Full Stack Jr Java</h4>
-                <span class="badge bg-secondary">2021 - 2022</span>
+        <div class="timeline-item"
+             *ngFor="let edu of educaciones; let last = last"
+             [ngClass]="{ 'mb-4 pb-3 border-bottom': !last }">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                <h4 class="mb-0 fw-bold">{{ edu.titulo }}</h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary" *ngIf="edu.fecha_inicio || edu.fecha_fin">
+                        {{ edu.fecha_inicio }}<ng-container *ngIf="edu.fecha_fin"> - {{ edu.fecha_fin }}</ng-container>
+                    </span>
+                    <ng-container *ngIf="isAdmin">
+                        <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 btn-editar" (click)="abrirModalEditar(edu, $event)">
+                            Editar
+                        </button>
+                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-borrar" (click)="confirmarEliminar(edu, $event)">
+                            Borrar
+                        </button>
+                    </ng-container>
+                </div>
             </div>
-            <p class="text-secondary mt-2 mb-0">
-                Argentina Programa
-            </p>
-        </div>
-
-        <div class="timeline-item">
-            <div class="d-flex justify-content-between align-items-center flex-wrap mb-1">
-                <h4 class="mb-0 fw-bold">Habilidades Blandas</h4>
-                <span class="badge bg-secondary">2021</span>
-            </div>
-            <p class="text-secondary mt-2 mb-0">
-                Accenture
-            </p>
+            <p class="text-secondary mt-2 mb-0 fw-semibold" *ngIf="edu.lugar">{{ edu.lugar }}</p>
+            <p class="text-muted mt-1 mb-0 small" *ngIf="edu.descripcion">{{ edu.descripcion }}</p>
         </div>
     </div>
+</div>
+
+<!-- Modal Agregar / Editar Educación -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="modalAbierto && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto && isAdmin">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold">{{ esEdicion ? 'Editar Educación' : 'Agregar Educación' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form #eduForm="ngForm" (ngSubmit)="guardar()">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-semibold">Título / Carrera</label>
+              <input type="text" class="form-control" name="titulo" [(ngModel)]="formItem.titulo" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Institución / Lugar</label>
+              <input type="text" class="form-control" name="lugar" [(ngModel)]="formItem.lugar" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold">Fecha Inicio</label>
+              <input type="text" class="form-control" name="fecha_inicio" [(ngModel)]="formItem.fecha_inicio" placeholder="Ej: 2021" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold">Fecha Fin</label>
+              <input type="text" class="form-control" name="fecha_fin" [(ngModel)]="formItem.fecha_fin" placeholder="Ej: 2025">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Descripción (opcional)</label>
+              <textarea class="form-control" name="descripcion" rows="2" [(ngModel)]="formItem.descripcion"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0 mt-4 border-0 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary px-4" [disabled]="!eduForm.valid">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Borrado Educación -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="itemAEliminar && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="itemAEliminar && isAdmin">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-danger text-white">
+        <h6 class="modal-title fw-bold">Eliminar Educación</h6>
+        <button type="button" class="btn-close btn-close-white" (click)="cancelarEliminar()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">¿Seguro que deseas eliminar <strong>{{ itemAEliminar.titulo }}</strong>?</p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="cancelarEliminar()">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
 </div>

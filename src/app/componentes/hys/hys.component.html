@@ -1,44 +1,32 @@
 <div class="card shadow-sm p-4 mb-4 hys-card">
     <div class="seccion-header d-flex justify-content-between align-items-center mb-3" (click)="toggleCollapse()" style="cursor: pointer;" title="Haz clic para plegar/desplegar">
         <h2 class="seccion-titulo mb-0">Hard & Soft Skills</h2>
-        <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
-            <span>{{ isCollapsed ? '▼' : '▲' }}</span>
-        </button>
+        <div class="d-flex align-items-center gap-2">
+            <button *ngIf="isAdmin" type="button" class="btn btn-primary btn-sm px-3 btn-agregar" (click)="abrirModalAgregar($event)">
+                + Agregar
+            </button>
+            <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
+                <span>{{ isCollapsed ? '▼' : '▲' }}</span>
+            </button>
+        </div>
     </div>
 
     <div class="row justify-content-center g-4 text-center" *ngIf="!isCollapsed">
-        <!-- Java -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
-            <circle-progress
-                [percent]="70"
-                [radius]="55"
-                [imageSrc]="'assets/Java.png'"
-                [showImage]="true"
-                [imageHeight]="65"
-                [imageWidth]="65"
-                [showUnits]="false"
-                [showTitle]="false"
-                [outerStrokeWidth]="10"
-                [innerStrokeWidth]="4"
-                [outerStrokeColor]="'#78C000'"
-                [innerStrokeColor]="'#C7E596'"
-                [animation]="true"
-                [animationDuration]="600"
-            ></circle-progress>
-            <p class="mt-2 fw-semibold text-muted">Java</p>
-        </div>
+        <p *ngIf="skills.length === 0" class="text-muted mb-0">No hay skills registradas.</p>
 
-        <!-- Bootstrap -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2 skill-item" *ngFor="let skill of skills">
             <circle-progress
-                [percent]="75"
+                [percent]="skill.porcentaje"
                 [radius]="55"
-                [imageSrc]="'assets/Bootstrap.png'"
-                [showImage]="true"
+                [imageSrc]="skill.img"
+                [showImage]="!!skill.img"
                 [imageHeight]="65"
                 [imageWidth]="65"
                 [showUnits]="false"
-                [showTitle]="false"
+                [showTitle]="!skill.img"
+                [title]="skill.porcentaje + '%'"
+                [titleFontSize]="'1.2em'"
+                [showSubtitle]="false"
                 [outerStrokeWidth]="10"
                 [innerStrokeWidth]="4"
                 [outerStrokeColor]="'#78C000'"
@@ -46,70 +34,73 @@
                 [animation]="true"
                 [animationDuration]="600"
             ></circle-progress>
-            <p class="mt-2 fw-semibold text-muted">Bootstrap</p>
-        </div>
-
-        <!-- MySQL -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
-            <circle-progress
-                [percent]="70"
-                [radius]="55"
-                [imageSrc]="'assets/MySQL.png'"
-                [showImage]="true"
-                [imageHeight]="65"
-                [imageWidth]="65"
-                [showUnits]="false"
-                [showTitle]="false"
-                [outerStrokeWidth]="10"
-                [innerStrokeWidth]="4"
-                [outerStrokeColor]="'#78C000'"
-                [innerStrokeColor]="'#C7E596'"
-                [animation]="true"
-                [animationDuration]="600"
-            ></circle-progress>
-            <p class="mt-2 fw-semibold text-muted">MySQL</p>
-        </div>
-
-        <!-- Seguridad en sí mismo -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
-            <circle-progress
-                [percent]="85"
-                [radius]="55"
-                [imageSrc]="'assets/Seguridad en si mismo.png'"
-                [showImage]="true"
-                [imageHeight]="65"
-                [imageWidth]="65"
-                [showUnits]="false"
-                [showTitle]="false"
-                [outerStrokeWidth]="10"
-                [innerStrokeWidth]="4"
-                [outerStrokeColor]="'#78C000'"
-                [innerStrokeColor]="'#C7E596'"
-                [animation]="true"
-                [animationDuration]="600"
-            ></circle-progress>
-            <p class="mt-2 fw-semibold text-muted">Autoconfianza</p>
-        </div>
-
-        <!-- Comprensión escrita -->
-        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
-            <circle-progress
-                [percent]="90"
-                [radius]="55"
-                [imageSrc]="'assets/Comprension escrita.jpg'"
-                [showImage]="true"
-                [imageHeight]="65"
-                [imageWidth]="65"
-                [showUnits]="false"
-                [showTitle]="false"
-                [outerStrokeWidth]="10"
-                [innerStrokeWidth]="4"
-                [outerStrokeColor]="'#78C000'"
-                [innerStrokeColor]="'#C7E596'"
-                [animation]="true"
-                [animationDuration]="600"
-            ></circle-progress>
-            <p class="mt-2 fw-semibold text-muted">Comprensión</p>
+            <p class="mt-2 mb-1 fw-semibold text-muted">{{ skill.hys }}</p>
+            <div class="d-flex justify-content-center gap-1 mt-1" *ngIf="isAdmin">
+                <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 btn-editar" (click)="abrirModalEditar(skill, $event)">
+                    Editar
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-borrar" (click)="confirmarEliminar(skill, $event)">
+                    Borrar
+                </button>
+            </div>
         </div>
     </div>
+</div>
+
+<!-- Modal Agregar / Editar Skill -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="modalAbierto && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto && isAdmin">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold">{{ esEdicion ? 'Editar Skill' : 'Agregar Skill' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form #hysForm="ngForm" (ngSubmit)="guardar()">
+          <div class="row g-3">
+            <div class="col-8">
+              <label class="form-label fw-semibold">Nombre de la Skill</label>
+              <input type="text" class="form-control" name="hys" [(ngModel)]="formItem.hys" placeholder="Ej: Spring Boot" required>
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-semibold">Porcentaje (%)</label>
+              <input type="number" class="form-control" name="porcentaje" [(ngModel)]="formItem.porcentaje" min="0" max="100" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Ícono / Imagen (opcional)</label>
+              <input type="text" class="form-control" name="img" list="iconosAssets" [(ngModel)]="formItem.img" placeholder="Dejar vacío para mostrar % o elegir asset">
+              <datalist id="iconosAssets">
+                <option *ngFor="let icono of iconosSugeridos" [value]="icono"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0 mt-4 border-0 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary px-4" [disabled]="!hysForm.valid">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Borrado Skill -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="itemAEliminar && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="itemAEliminar && isAdmin">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-danger text-white">
+        <h6 class="modal-title fw-bold">Eliminar Skill</h6>
+        <button type="button" class="btn-close btn-close-white" (click)="cancelarEliminar()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">¿Seguro que deseas eliminar <strong>{{ itemAEliminar.hys }}</strong>?</p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="cancelarEliminar()">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
 </div>
