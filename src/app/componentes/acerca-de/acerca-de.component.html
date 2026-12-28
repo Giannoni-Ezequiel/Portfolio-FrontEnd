@@ -1,14 +1,8 @@
 <div class="card shadow-sm p-4 mb-4 acerca-de-card position-relative">
-    <!-- Barra superior de herramientas de administración -->
-    <div class="admin-toolbar mb-3 d-flex justify-content-end align-items-center gap-2">
-        <button *ngIf="!isAdmin" type="button" class="btn btn-outline-secondary btn-sm" (click)="toggleModoAdmin()" title="Activar modo edición para desarrollo local">
-            🛠️ Ver botones de edición
-        </button>
-        <button *ngIf="isAdmin" type="button" class="btn btn-outline-warning btn-sm" (click)="toggleModoAdmin()" title="Ocultar modo edición">
-            👁️ Modo Vista Previa
-        </button>
-        <button *ngIf="isAdmin" type="button" class="btn btn-primary btn-sm px-3" (click)="abrirModalEdicion()">
-            ✏️ Editar Perfil
+    <!-- Barra superior de herramientas de administración (exclusiva para ROLE_ADMIN) -->
+    <div class="admin-toolbar mb-3 d-flex justify-content-end align-items-center gap-2" *ngIf="isAdmin">
+        <button type="button" class="btn btn-primary btn-sm px-3" (click)="abrirModalEdicion()">
+            Editar Perfil
         </button>
     </div>
 
@@ -39,8 +33,8 @@
 </div>
 
 <!-- Diálogo / Modal para Editar Perfil -->
-<div class="modal-backdrop fade show" *ngIf="modalAbierto"></div>
-<div class="modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto">
+<div class="modal-backdrop fade show" *ngIf="modalAbierto && isAdmin"></div>
+<div class="modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto && isAdmin">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content shadow-lg border-0">
       <div class="modal-header bg-dark text-white">
