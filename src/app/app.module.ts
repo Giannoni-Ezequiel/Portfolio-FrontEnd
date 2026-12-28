@@ -21,6 +21,7 @@ import { AcercaDeComponent } from './componentes/acerca-de/acerca-de.component';
 import { HysComponent } from './componentes/hys/hys.component';
 import { FormsModule } from '@angular/forms';
 import { ContactoComponent } from './componentes/contacto/contacto.component';
+import { interceptorProvider } from './servicios/auth.interceptor';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,7 @@ import { ContactoComponent } from './componentes/contacto/contacto.component';
     HttpClientModule,
     FormsModule,
   ],
-  providers: [],
+  providers: [interceptorProvider],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

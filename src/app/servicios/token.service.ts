@@ -1,26 +1,53 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 
-const TOKEN_KEY = "AuthToken";
-const USERNAME_KEY = "AuthUserName";
-const AUTHORITIES_KEY = "AuthAuthorities";
-
+const TOKEN_KEY = 'AuthToken';
+const USERNAME_KEY = 'AuthUserName';
+const AUTHORITIES_KEY = 'AuthAuthorities';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TokenService {
-
   roles: Array<string> = [];
 
+  private loggedInSubject = new BehaviorSubject<boolean>(this.hasToken());
+  private adminSubject = new BehaviorSubject<boolean>(this.checkIsAdmin());
+
+  public readonly isLogged$: Observable<boolean> = this.loggedInSubject.asObservable();
+  public readonly isAdmin$: Observable<boolean> = this.adminSubject.asObservable();
+
   constructor() { }
+
+  private hasToken(): boolean {
+    return Boolean(window.sessionStorage.getItem(TOKEN_KEY));
+  }
+
+  private checkIsAdmin(): boolean {
+    return this.hasToken() && this.getAuthorities().includes('ROLE_ADMIN');
+  }
+
+  private notifyStateChange(): void {
+    this.loggedInSubject.next(this.hasToken());
+    this.adminSubject.next(this.checkIsAdmin());
+  }
+
+  public isLogged(): boolean {
+    return this.hasToken();
+  }
+
+  public isAdmin(): boolean {
+    return this.checkIsAdmin();
+  }
 
   public setToken(token: string): void {
     window.sessionStorage.removeItem(TOKEN_KEY);
     window.sessionStorage.setItem(TOKEN_KEY, token);
+    this.notifyStateChange();
   }
 
   public getToken(): string | null {
-    return sessionStorage.getItem(TOKEN_KEY);
+    return window.sessionStorage.getItem(TOKEN_KEY);
   }
 
   public setUserName(userName: string): void {
@@ -29,19 +56,21 @@ export class TokenService {
   }
 
   public getUserName(): string | null {
-    return sessionStorage.getItem(USERNAME_KEY);
+    return window.sessionStorage.getItem(USERNAME_KEY);
   }
 
   public setAuthorities(authorities: any[]): void {
     window.sessionStorage.removeItem(AUTHORITIES_KEY);
     window.sessionStorage.setItem(AUTHORITIES_KEY, JSON.stringify(authorities));
+    this.notifyStateChange();
   }
 
   public getAuthorities(): string[] {
     this.roles = [];
-    if (sessionStorage.getItem(AUTHORITIES_KEY)) {
+    const rawAuthorities = window.sessionStorage.getItem(AUTHORITIES_KEY);
+    if (rawAuthorities) {
       try {
-        const parsed = JSON.parse(sessionStorage.getItem(AUTHORITIES_KEY)!);
+        const parsed = JSON.parse(rawAuthorities);
         if (Array.isArray(parsed)) {
           parsed.forEach((authority: any) => {
             if (typeof authority === 'string') {
@@ -60,5 +89,7 @@ export class TokenService {
 
   public logOut(): void {
     window.sessionStorage.clear();
+    this.roles = [];
+    this.notifyStateChange();
   }
 }
