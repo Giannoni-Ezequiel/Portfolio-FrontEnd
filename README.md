@@ -69,4 +69,8 @@ El proyecto está desplegado en: https://ezequiel-giannoni.web.app
 
 # Conclusión 
 - MD: egiannoni95@gmail.com 
-- CV: Ver CV
+
+## Links
+https://console.clever-cloud.com/
+https://back-render-ptw0.onrender.com/
+https://console.firebase.google.com/project/ezequiel-giannoni/
