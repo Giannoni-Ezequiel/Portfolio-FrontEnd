@@ -1,0 +1,42 @@
+<section class="login-section">
+  <div class="colour"></div>
+  <div class="colour"></div>
+  <div class="colour"></div>
+  <div class="login-container">
+    <div class="form">
+      <h3 class="text-center fw-bold mb-4 login-heading">Iniciar Sesión</h3>
+      <form #f="ngForm" (ngSubmit)="onLogin()" novalidate>
+        <div class="form-outline mb-4">
+          <label class="form-label fw-semibold" for="nombreUsuario">Nombre Usuario</label>
+          <input
+            type="text"
+            name="nombreUsuario"
+            id="nombreUsuario"
+            class="form-control"
+            [(ngModel)]="nombreUsuario"
+            autocomplete="username"
+            required>
+        </div>
+
+        <div class="form-outline mb-4">
+          <label class="form-label fw-semibold" for="password">Contraseña</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-control"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block" [disabled]="!f.valid">Iniciar Sesión</button>
+        <button type="button" class="btn btn-light" (click)="home()">Regresar al Home</button>
+      </form>
+
+      <div *ngIf="f.submitted && isLoginFail" class="alert alert-danger mt-3 py-2 text-center small">
+        {{ errorMessage || 'Error de login' }}
+      </div>
+    </div>
+  </div>
+</section>

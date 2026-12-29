@@ -1,0 +1,33 @@
+.brand-text {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.social-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.85;
+}
+
+.btn {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+@media (max-width: 575px) {
+    .brand-text {
+        font-size: 1.05rem;
+    }
+    .social-icon {
+        width: 28px;
+        height: 28px;
+    }
+}

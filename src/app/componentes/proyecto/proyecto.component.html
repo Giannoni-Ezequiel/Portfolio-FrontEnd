@@ -1,0 +1,181 @@
+<div class="card shadow-sm p-4 mb-4 proyecto-card">
+    <div class="seccion-header d-flex justify-content-between align-items-center mb-3" (click)="toggleCollapse()" style="cursor: pointer;" title="Haz clic para plegar/desplegar">
+        <h2 class="seccion-titulo mb-0">Proyectos realizados</h2>
+        <div class="d-flex align-items-center gap-2">
+            <button *ngIf="isAdmin" type="button" class="btn btn-primary btn-sm px-3 btn-agregar" (click)="abrirModalAgregar($event)">
+                + Agregar
+            </button>
+            <button class="btn btn-sm btn-outline-secondary rounded-circle btn-collapse" type="button" [attr.aria-expanded]="!isCollapsed">
+                <span>{{ isCollapsed ? '▼' : '▲' }}</span>
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="!isCollapsed">
+        <p *ngIf="proyectos.length === 0" class="text-muted mb-0">No hay proyectos registrados.</p>
+
+        <div class="proyecto-item"
+             *ngFor="let proy of proyectos; let last = last"
+             [ngClass]="{ 'mb-4 pb-4 border-bottom': !last }">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h4 class="fw-bold mb-0">{{ proy.nombre }}</h4>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary" *ngIf="proy.fecha">{{ proy.fecha }}</span>
+                    <ng-container *ngIf="isAdmin">
+                        <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 btn-editar" (click)="abrirModalEditar(proy, $event)">
+                            Editar
+                        </button>
+                        <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 btn-borrar" (click)="confirmarEliminar(proy, $event)">
+                            Borrar
+                        </button>
+                    </ng-container>
+                </div>
+            </div>
+
+            <p class="text-secondary mb-3">{{ proy.descripcion }}</p>
+
+            <!-- Enlaces opcionales a repositorio o demo -->
+            <div class="d-flex gap-2 mb-3" *ngIf="proy.github || proy.proyecto">
+                <a *ngIf="proy.github" [href]="proy.github" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                    GitHub
+                </a>
+                <a *ngIf="proy.proyecto" [href]="proy.proyecto" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+                    Ver Proyecto
+                </a>
+            </div>
+
+            <!-- Imagen personalizada si está definida -->
+            <div class="text-center my-3" *ngIf="proy.img">
+                <img [src]="proy.img" [alt]="proy.nombre" class="img-fluid rounded shadow-sm" style="max-height: 220px; object-fit: contain;">
+            </div>
+
+            <!-- Stack visual por defecto para App Mobile -->
+            <div class="row justify-content-center g-4 text-center mt-1" *ngIf="!proy.img && proy.nombre === 'App Mobile'">
+                <div class="col-12 col-sm-4">
+                    <circle-progress
+                        [percent]="70"
+                        [radius]="60"
+                        [imageSrc]="'assets/Flutter.png'"
+                        [showImage]="true"
+                        [imageHeight]="70"
+                        [imageWidth]="70"
+                        [showUnits]="false"
+                        [showTitle]="false"
+                        [outerStrokeWidth]="8"
+                        [innerStrokeWidth]="4"
+                        [outerStrokeColor]="'#78C000'"
+                        [innerStrokeColor]="'#C7E596'"
+                        [animation]="true"
+                        [animationDuration]="600"
+                    ></circle-progress>
+                    <p class="mt-2 fw-semibold text-muted">Flutter</p>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <circle-progress
+                        [percent]="70"
+                        [radius]="60"
+                        [imageSrc]="'assets/AndroidStudio.jpg'"
+                        [showImage]="true"
+                        [imageHeight]="70"
+                        [imageWidth]="70"
+                        [showUnits]="false"
+                        [showTitle]="false"
+                        [outerStrokeWidth]="8"
+                        [innerStrokeWidth]="4"
+                        [outerStrokeColor]="'#78C000'"
+                        [innerStrokeColor]="'#C7E596'"
+                        [animation]="true"
+                        [animationDuration]="600"
+                    ></circle-progress>
+                    <p class="mt-2 fw-semibold text-muted">Android Studio</p>
+                </div>
+                <div class="col-12 col-sm-4">
+                    <circle-progress
+                        [percent]="70"
+                        [radius]="60"
+                        [imageSrc]="'assets/AdobeXD.png'"
+                        [showImage]="true"
+                        [imageHeight]="70"
+                        [imageWidth]="70"
+                        [showUnits]="false"
+                        [showTitle]="false"
+                        [outerStrokeWidth]="8"
+                        [innerStrokeWidth]="4"
+                        [outerStrokeColor]="'#78C000'"
+                        [innerStrokeColor]="'#C7E596'"
+                        [animation]="true"
+                        [animationDuration]="600"
+                    ></circle-progress>
+                    <p class="mt-2 fw-semibold text-muted">Adobe XD</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar / Editar Proyecto -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="modalAbierto && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto && isAdmin">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold">{{ esEdicion ? 'Editar Proyecto' : 'Agregar Proyecto' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form #proyForm="ngForm" (ngSubmit)="guardar()">
+          <div class="row g-3">
+            <div class="col-8">
+              <label class="form-label fw-semibold">Nombre del Proyecto</label>
+              <input type="text" class="form-control" name="nombre" [(ngModel)]="formItem.nombre" required>
+            </div>
+            <div class="col-4">
+              <label class="form-label fw-semibold">Año / Fecha</label>
+              <input type="text" class="form-control" name="fecha" [(ngModel)]="formItem.fecha" placeholder="Ej: 2024">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Descripción</label>
+              <textarea class="form-control" name="descripcion" rows="3" [(ngModel)]="formItem.descripcion" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">URL de Imagen (opcional)</label>
+              <input type="text" class="form-control" name="img" [(ngModel)]="formItem.img" placeholder="Ej: assets/Flutter.png o https://...">
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold">Link GitHub (opcional)</label>
+              <input type="text" class="form-control" name="github" [(ngModel)]="formItem.github" placeholder="https://github.com/...">
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-semibold">Link Proyecto (opcional)</label>
+              <input type="text" class="form-control" name="proyecto" [(ngModel)]="formItem.proyecto" placeholder="https://...">
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0 mt-4 border-0 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary px-4" [disabled]="!proyForm.valid">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Borrado Proyecto -->
+<div class="portfolio-modal-backdrop fade show" *ngIf="itemAEliminar && isAdmin"></div>
+<div class="modal portfolio-modal fade show d-block" tabindex="-1" role="dialog" *ngIf="itemAEliminar && isAdmin">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-danger text-white">
+        <h6 class="modal-title fw-bold">Eliminar Proyecto</h6>
+        <button type="button" class="btn-close btn-close-white" (click)="cancelarEliminar()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">¿Seguro que deseas eliminar <strong>{{ itemAEliminar.nombre }}</strong>?</p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="cancelarEliminar()">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" (click)="eliminar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+Para instalar el ambiente
+npm install
+Para iniciar el proyecto
+ng serve
+Para compilar el proyecto
+
+ng build --configuration production
+Para actualizar el proyecto en la nube
+Automáticamente vía GitHub Actions (ver .github/workflows/firebase-hosting-merge.yml)
+
+
+Warnings de actualizacion
+npm WARN deprecated source-map-resolve@0.6.0: See https://github.com/lydell/source-map-resolve#deprecated
+
+Setear sesión (investigar)
+Global setting: not set
+Local setting: disabled
+Effective status: disabled

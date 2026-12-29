@@ -1,0 +1,76 @@
+<div class="card shadow-sm p-4 mb-4 acerca-de-card position-relative">
+    <!-- Barra superior de herramientas de administración (exclusiva para ROLE_ADMIN) -->
+    <div class="admin-toolbar mb-3 d-flex justify-content-end align-items-center gap-2" *ngIf="isAdmin">
+        <button type="button" class="btn btn-primary btn-sm px-3" (click)="abrirModalEdicion()">
+            Editar Perfil
+        </button>
+    </div>
+
+    <div class="row g-4 align-items-center">
+        <!-- Foto y datos básicos -->
+        <div class="col-12 col-md-5 col-lg-4">
+            <div class="perfil-header d-flex align-items-center gap-3">
+                <img [src]="persona?.img || 'assets/Ezequiel Giannoni 3.jpg'" 
+                     class="foto-perfil" 
+                     alt="Foto de perfil de Ezequiel Giannoni">
+                <div class="perfil-titulos">
+                    <h3 class="nombre mb-1">{{ nombreCompleto }}</h3>
+                    <p class="cargo text-primary fw-bold mb-0">{{ persona?.titulo || 'Full Stack Developer Jr' }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil Profesional / Descripción -->
+        <div class="col-12 col-md-7 col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="seccion-titulo mb-0">Perfil Profesional</h2>
+            </div>
+            <p class="descripcion text-secondary mb-0">
+                {{ persona?.sobre_mi || 'Candidato en ingeniería en sistemas de información experto en crear aplicaciones de alto rendimiento con una arquitectura bien organizada. Atento a las innovaciones y su impacto a nivel global. Resolución de problemas y control de calidad. Desarrollo de sistemas y herramientas con énfasis en el rendimiento y la escalabilidad. Mantenimiento de bases de datos, documentos funcionales y técnicos. Participación en todos los aspectos de un proyecto, desde el diseño y el desarrollo hasta las pruebas.' }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Diálogo / Modal para Editar Perfil -->
+<div class="modal-backdrop fade show" *ngIf="modalAbierto && isAdmin"></div>
+<div class="modal fade show d-block" tabindex="-1" role="dialog" *ngIf="modalAbierto && isAdmin">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold">✏️ Editar Perfil Profesional</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body p-4" *ngIf="editPersona">
+        <form #editForm="ngForm" (ngSubmit)="guardarEdicion()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nombre</label>
+              <input type="text" class="form-control" name="nombre" [(ngModel)]="editPersona.nombre" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Apellido</label>
+              <input type="text" class="form-control" name="apellido" [(ngModel)]="editPersona.apellido" required>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Título Profesional</label>
+              <input type="text" class="form-control" name="titulo" [(ngModel)]="editPersona.titulo" required>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">URL de Foto de Perfil</label>
+              <input type="text" class="form-control" name="img" [(ngModel)]="editPersona.img" placeholder="assets/Ezequiel Giannoni 3.jpg">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Sobre Mí (Descripción)</label>
+              <textarea class="form-control" name="sobre_mi" rows="4" [(ngModel)]="editPersona.sobre_mi"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer px-0 pb-0 mt-4 border-0 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary px-4" [disabled]="!editForm.valid">Guardar Cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

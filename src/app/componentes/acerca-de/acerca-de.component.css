@@ -1,0 +1,72 @@
+.acerca-de-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    margin-top: -45px;
+    position: relative;
+    z-index: 5;
+}
+
+.admin-toolbar {
+    border-bottom: 1px dashed #dee2e6;
+    padding-bottom: 0.5rem;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+    z-index: 1055;
+}
+
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.nombre {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.cargo {
+    font-size: 0.95rem;
+}
+
+.seccion-titulo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.descripcion {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+@media (max-width: 575px) {
+    .acerca-de-card {
+        margin-top: -20px;
+    }
+    .perfil-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .descripcion {
+        text-align: left;
+    }
+}
