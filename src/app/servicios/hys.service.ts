@@ -13,15 +13,15 @@ export class HysService {
   constructor(private http: HttpClient) {}
 
   public getSkills(): Observable<HyS[]> {
-    return this.http.get<HyS[]>(`${this.apiServerUrl}/hys/all`);
+    return this.http.get<HyS[]>(`${this.apiServerUrl}/hys/lista`);
   }
 
   public addSkill(skill: HyS): Observable<HyS> {
-    return this.http.post<HyS>(`${this.apiServerUrl}/hys/add`, skill);
+    return this.http.post<HyS>(`${this.apiServerUrl}/hys/create`, skill);
   }
 
   public updateSkill(skill: HyS): Observable<HyS> {
-    return this.http.put<HyS>(`${this.apiServerUrl}/hys/update`, skill);
+    return this.http.put<HyS>(`${this.apiServerUrl}/hys/update/${skill.id}`, skill);
   }
 
   public deleteSkill(id: number): Observable<void> {

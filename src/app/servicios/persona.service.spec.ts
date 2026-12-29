@@ -33,23 +33,23 @@ describe('PersonaService (Template: CRUD de Perfil contra environment.apiBaseUrl
     httpMock.verify();
   });
 
-  it('debe obtener la lista de personas (GET /persona/all)', () => {
+  it('debe obtener la lista de personas (GET /persona/ver)', () => {
     service.getPersonas().subscribe(personas => {
       expect(personas.length).toBe(1);
       expect(personas[0].nombre).toBe('Ezequiel');
     });
 
-    const req = httpMock.expectOne(`${environment.apiBaseUrl}/persona/all`);
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}/persona/ver`);
     expect(req.request.method).toBe('GET');
     req.flush([mockPersona]);
   });
 
-  it('debe crear una persona (POST /persona/add)', () => {
+  it('debe crear una persona (POST /persona/crear)', () => {
     service.addPersona(mockPersona).subscribe(persona => {
       expect(persona).toEqual(mockPersona);
     });
 
-    const req = httpMock.expectOne(`${environment.apiBaseUrl}/persona/add`);
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}/persona/crear`);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(mockPersona);
     req.flush(mockPersona);

@@ -13,7 +13,7 @@ export class ExperienciaService {
   constructor(private http: HttpClient) {}
 
   public getExperiencias(): Observable<Experiencia[]> {
-    return this.http.get<Experiencia[]>(`${this.apiServerUrl}/experiencia/all`);
+    return this.http.get<Experiencia[]>(`${this.apiServerUrl}/experiencia/list`);
   }
 
   public addExperiencia(experiencia: Experiencia): Observable<Experiencia> {
@@ -21,10 +21,10 @@ export class ExperienciaService {
   }
 
   public updateExperiencia(experiencia: Experiencia): Observable<Experiencia> {
-    return this.http.put<Experiencia>(`${this.apiServerUrl}/experiencia/update`, experiencia);
+    return this.http.put<Experiencia>(`${this.apiServerUrl}/experiencia/${experiencia.id}`, experiencia);
   }
 
   public deleteExperiencia(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/experiencia/delete/${id}`);
+    return this.http.delete<void>(`${this.apiServerUrl}/experiencia/${id}`);
   }
 }

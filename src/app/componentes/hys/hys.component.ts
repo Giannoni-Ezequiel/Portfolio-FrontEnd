@@ -23,6 +23,10 @@ export class HysComponent implements OnInit, OnDestroy {
     'assets/Angular.png',
     'assets/Bootstrap.png',
     'assets/MySQL.png',
+    'assets/html.png',
+    'assets/CSS.png',
+    'assets/js.png',
+    'assets/git.png',
     'assets/Flutter.png',
     'assets/AndroidStudio.jpg',
     'assets/AdobeXD.png',
@@ -33,11 +37,11 @@ export class HysComponent implements OnInit, OnDestroy {
   ];
 
   skills: HyS[] = [
-    { id: 1, hys: 'Java', porcentaje: 70, img: 'assets/Java.png' },
-    { id: 2, hys: 'Bootstrap', porcentaje: 75, img: 'assets/Bootstrap.png' },
-    { id: 3, hys: 'MySQL', porcentaje: 70, img: 'assets/MySQL.png' },
-    { id: 4, hys: 'Autoconfianza', porcentaje: 85, img: 'assets/Seguridad en si mismo.png' },
-    { id: 5, hys: 'Comprensión', porcentaje: 90, img: 'assets/Comprension escrita.jpg' }
+    { id: 1, nombre: 'Java', porcentaje: 70, img: 'assets/Java.png' },
+    { id: 2, nombre: 'Bootstrap', porcentaje: 75, img: 'assets/Bootstrap.png' },
+    { id: 3, nombre: 'MySQL', porcentaje: 70, img: 'assets/MySQL.png' },
+    { id: 4, nombre: 'Autoconfianza', porcentaje: 85, img: 'assets/Seguridad en si mismo.png' },
+    { id: 5, nombre: 'Comprensión', porcentaje: 90, img: 'assets/Comprension escrita.jpg' }
   ];
 
   formItem: HyS = this.crearItemVacio();
@@ -72,7 +76,7 @@ export class HysComponent implements OnInit, OnDestroy {
   private crearItemVacio(): HyS {
     return {
       id: 0,
-      hys: '',
+      nombre: '',
       porcentaje: 75,
       img: ''
     };
@@ -112,7 +116,10 @@ export class HysComponent implements OnInit, OnDestroy {
       return;
     }
     this.esEdicion = true;
-    this.formItem = { ...item };
+    this.formItem = {
+      ...item,
+      nombre: item.nombre ?? item.hys ?? ''
+    };
     this.modalAbierto = true;
   }
 
@@ -121,10 +128,12 @@ export class HysComponent implements OnInit, OnDestroy {
   }
 
   guardar(): void {
-    if (!this.isAdmin || !this.formItem.hys.trim()) {
+    const skillName = (this.formItem.nombre ?? this.formItem.hys ?? '').trim();
+    if (!this.isAdmin || !skillName) {
       return;
     }
     const pct = Math.min(100, Math.max(0, Number(this.formItem.porcentaje) || 0));
+    this.formItem.nombre = skillName;
     this.formItem.porcentaje = pct;
 
     if (this.esEdicion) {
@@ -136,6 +145,8 @@ export class HysComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.skills = this.skills.map(s => (s.id === actualizado.id ? res : s));
+          } else {
+            this.cargarSkills();
           }
         },
         error: (err) => console.warn('Skill actualizada localmente:', err.message)
@@ -152,6 +163,8 @@ export class HysComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.skills = this.skills.map(s => (s.id === tempId ? res : s));
+          } else {
+            this.cargarSkills();
           }
         },
         error: (err) => console.warn('Skill agregada localmente:', err.message)

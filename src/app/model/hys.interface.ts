@@ -1,8 +1,7 @@
-export interface HyS 
-{
+export interface HyS {
     id: number;
-    hys: string;
+    nombre?: string;
+    hys?: string;
     porcentaje: number;
     img: string;
-
 }

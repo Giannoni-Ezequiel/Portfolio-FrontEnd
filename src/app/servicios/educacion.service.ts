@@ -13,18 +13,18 @@ export class EducacionService {
   constructor(private http: HttpClient) {}
 
   public getEducaciones(): Observable<Educacion[]> {
-    return this.http.get<Educacion[]>(`${this.apiServerUrl}/educacion/all`);
+    return this.http.get<Educacion[]>(`${this.apiServerUrl}/estudio/list`);
   }
 
   public addEducacion(educacion: Educacion): Observable<Educacion> {
-    return this.http.post<Educacion>(`${this.apiServerUrl}/educacion/add`, educacion);
+    return this.http.post<Educacion>(`${this.apiServerUrl}/estudio/add`, educacion);
   }
 
   public updateEducacion(educacion: Educacion): Observable<Educacion> {
-    return this.http.put<Educacion>(`${this.apiServerUrl}/educacion/update`, educacion);
+    return this.http.put<Educacion>(`${this.apiServerUrl}/estudio/${educacion.id}`, educacion);
   }
 
   public deleteEducacion(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/educacion/delete/${id}`);
+    return this.http.delete<void>(`${this.apiServerUrl}/estudio/${id}`);
   }
 }

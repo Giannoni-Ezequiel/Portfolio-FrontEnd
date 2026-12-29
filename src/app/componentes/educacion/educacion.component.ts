@@ -21,7 +21,7 @@ export class EducacionComponent implements OnInit, OnDestroy {
     {
       id: 1,
       titulo: 'Ingeniería en Sistemas de Información',
-      lugar: 'Universidad Tecnológica Nacional (UTN)',
+      nombre: 'Universidad Tecnológica Nacional (UTN)',
       fecha_inicio: '2021',
       fecha_fin: '2025',
       img: '',
@@ -30,7 +30,7 @@ export class EducacionComponent implements OnInit, OnDestroy {
     {
       id: 2,
       titulo: 'Desarrollador Web Full Stack Jr Java',
-      lugar: 'Argentina Programa',
+      nombre: 'Argentina Programa',
       fecha_inicio: '2021',
       fecha_fin: '2022',
       img: '',
@@ -39,7 +39,7 @@ export class EducacionComponent implements OnInit, OnDestroy {
     {
       id: 3,
       titulo: 'Habilidades Blandas',
-      lugar: 'Accenture',
+      nombre: 'Accenture',
       fecha_inicio: '2021',
       fecha_fin: '',
       img: '',
@@ -80,7 +80,7 @@ export class EducacionComponent implements OnInit, OnDestroy {
     return {
       id: 0,
       titulo: '',
-      lugar: '',
+      nombre: '',
       fecha_inicio: '',
       fecha_fin: '',
       img: '',
@@ -122,7 +122,10 @@ export class EducacionComponent implements OnInit, OnDestroy {
       return;
     }
     this.esEdicion = true;
-    this.formItem = { ...item };
+    this.formItem = {
+      ...item,
+      nombre: item.nombre ?? item.lugar ?? ''
+    };
     this.modalAbierto = true;
   }
 
@@ -134,6 +137,8 @@ export class EducacionComponent implements OnInit, OnDestroy {
     if (!this.isAdmin || !this.formItem.titulo.trim()) {
       return;
     }
+    const institucion = this.formItem.nombre ?? this.formItem.lugar ?? '';
+    this.formItem.nombre = institucion;
 
     if (this.esEdicion) {
       const actualizado = { ...this.formItem };
@@ -144,6 +149,8 @@ export class EducacionComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.educaciones = this.educaciones.map(e => (e.id === actualizado.id ? res : e));
+          } else {
+            this.cargarEducaciones();
           }
         },
         error: (err) => console.warn('Educación actualizada localmente:', err.message)
@@ -160,6 +167,8 @@ export class EducacionComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.educaciones = this.educaciones.map(e => (e.id === tempId ? res : e));
+          } else {
+            this.cargarEducaciones();
           }
         },
         error: (err) => console.warn('Educación agregada localmente:', err.message)

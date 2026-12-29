@@ -19,7 +19,7 @@
              [ngClass]="{ 'mb-4 pb-3 border-bottom': !last }">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
                 <h4 class="mb-0 fw-bold">
-                    {{ exp.cargo }}<ng-container *ngIf="exp.nombre_empresa"> - {{ exp.nombre_empresa }}</ng-container>
+                    {{ exp.cargo }}<ng-container *ngIf="exp.nombreEmpresa || exp.nombre_empresa"> - {{ exp.nombreEmpresa || exp.nombre_empresa }}</ng-container>
                 </h4>
                 <div class="d-flex align-items-center gap-2">
                     <span class="badge bg-primary" *ngIf="exp.fecha_inicio || exp.fecha_fin">
@@ -58,7 +58,7 @@
             </div>
             <div class="col-12">
               <label class="form-label fw-semibold">Empresa</label>
-              <input type="text" class="form-control" name="nombre_empresa" [(ngModel)]="formItem.nombre_empresa">
+              <input type="text" class="form-control" name="nombreEmpresa" [(ngModel)]="formItem.nombreEmpresa">
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold">Fecha Inicio</label>

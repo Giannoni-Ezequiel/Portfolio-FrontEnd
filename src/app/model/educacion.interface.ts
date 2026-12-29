@@ -1,10 +1,10 @@
-export interface Educacion
-{
+export interface Educacion {
     id: number;
-    lugar: string;
+    titulo: string;
+    nombre?: string;
+    lugar?: string;
     fecha_inicio: string;
     fecha_fin: string;
-    titulo: string;
     img: string;
     descripcion: string;
 }

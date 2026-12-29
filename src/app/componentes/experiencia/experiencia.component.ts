@@ -21,7 +21,7 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
     {
       id: 1,
       cargo: 'HELP DESK N1',
-      nombre_empresa: 'Pixel It Solutions',
+      nombreEmpresa: 'Pixel It Solutions',
       fecha_inicio: '2022',
       fecha_fin: '',
       descripcion: 'ABM. Atención telefónica. Resolución de incidencias (VPN).'
@@ -29,7 +29,7 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
     {
       id: 2,
       cargo: 'RECSA Callcenter',
-      nombre_empresa: '',
+      nombreEmpresa: '',
       fecha_inicio: '2021',
       fecha_fin: '',
       descripcion: 'Gestión y atención al cliente, manejo de sistemas internos y resolución de consultas.'
@@ -37,7 +37,7 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
     {
       id: 3,
       cargo: 'STARBUCKS Coffee',
-      nombre_empresa: '',
+      nombreEmpresa: '',
       fecha_inicio: '2019',
       fecha_fin: '2020',
       descripcion: 'Atención al cliente, trabajo en equipo y gestión operativa bajo estándares de calidad.'
@@ -77,7 +77,7 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
     return {
       id: 0,
       cargo: '',
-      nombre_empresa: '',
+      nombreEmpresa: '',
       fecha_inicio: '',
       fecha_fin: '',
       descripcion: ''
@@ -118,7 +118,10 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
       return;
     }
     this.esEdicion = true;
-    this.formItem = { ...item };
+    this.formItem = {
+      ...item,
+      nombreEmpresa: item.nombreEmpresa ?? item.nombre_empresa ?? ''
+    };
     this.modalAbierto = true;
   }
 
@@ -130,6 +133,8 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
     if (!this.isAdmin || !this.formItem.cargo.trim()) {
       return;
     }
+    const empresa = this.formItem.nombreEmpresa ?? this.formItem.nombre_empresa ?? '';
+    this.formItem.nombreEmpresa = empresa;
 
     if (this.esEdicion) {
       const actualizado = { ...this.formItem };
@@ -140,6 +145,8 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.experiencias = this.experiencias.map(e => (e.id === actualizado.id ? res : e));
+          } else {
+            this.cargarExperiencias();
           }
         },
         error: (err) => console.warn('Experiencia actualizada localmente:', err.message)
@@ -156,6 +163,8 @@ export class ExperienciaComponent implements OnInit, OnDestroy {
         next: (res) => {
           if (res && res.id) {
             this.experiencias = this.experiencias.map(e => (e.id === tempId ? res : e));
+          } else {
+            this.cargarExperiencias();
           }
         },
         error: (err) => console.warn('Experiencia agregada localmente:', err.message)

@@ -33,7 +33,7 @@
                     </ng-container>
                 </div>
             </div>
-            <p class="text-secondary mt-2 mb-0 fw-semibold" *ngIf="edu.lugar">{{ edu.lugar }}</p>
+            <p class="text-secondary mt-2 mb-0 fw-semibold" *ngIf="edu.nombre || edu.lugar">{{ edu.nombre || edu.lugar }}</p>
             <p class="text-muted mt-1 mb-0 small" *ngIf="edu.descripcion">{{ edu.descripcion }}</p>
         </div>
     </div>
@@ -57,7 +57,7 @@
             </div>
             <div class="col-12">
               <label class="form-label fw-semibold">Institución / Lugar</label>
-              <input type="text" class="form-control" name="lugar" [(ngModel)]="formItem.lugar" required>
+              <input type="text" class="form-control" name="nombre" [(ngModel)]="formItem.nombre" required>
             </div>
             <div class="col-6">
               <label class="form-label fw-semibold">Fecha Inicio</label>

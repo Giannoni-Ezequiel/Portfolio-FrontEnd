@@ -10,7 +10,7 @@ describe('HysService (Template: CRUD Hard & Soft Skills)', () => {
 
   const mockSkill: HyS = {
     id: 1,
-    hys: 'Spring Boot',
+    nombre: 'Spring Boot',
     porcentaje: 80,
     img: 'assets/SpringBoot.jpg'
   };
@@ -28,15 +28,15 @@ describe('HysService (Template: CRUD Hard & Soft Skills)', () => {
     httpMock.verify();
   });
 
-  it('debe consultar GET /hys/all y ejecutar POST, PUT y DELETE', () => {
+  it('debe consultar GET /hys/lista y ejecutar POST, PUT y DELETE', () => {
     service.getSkills().subscribe(list => expect(list.length).toBe(1));
-    httpMock.expectOne(`${environment.apiBaseUrl}/hys/all`).flush([mockSkill]);
+    httpMock.expectOne(`${environment.apiBaseUrl}/hys/lista`).flush([mockSkill]);
 
     service.addSkill(mockSkill).subscribe();
-    expect(httpMock.expectOne(`${environment.apiBaseUrl}/hys/add`).request.method).toBe('POST');
+    expect(httpMock.expectOne(`${environment.apiBaseUrl}/hys/create`).request.method).toBe('POST');
 
     service.updateSkill(mockSkill).subscribe();
-    expect(httpMock.expectOne(`${environment.apiBaseUrl}/hys/update`).request.method).toBe('PUT');
+    expect(httpMock.expectOne(`${environment.apiBaseUrl}/hys/update/1`).request.method).toBe('PUT');
 
     service.deleteSkill(1).subscribe();
     expect(httpMock.expectOne(`${environment.apiBaseUrl}/hys/delete/1`).request.method).toBe('DELETE');
